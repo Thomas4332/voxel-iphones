@@ -60,3 +60,12 @@ const olho = new IntersectionObserver((es) => {
   barra.classList.toggle("some", visiveis.size > 0);
 });
 document.querySelectorAll(".hero .btn, #cor-link, #form-link").forEach((el) => olho.observe(el));
+
+// Com a conta aberta, a mensagem do WhatsApp já vai com o nome do cliente.
+document.addEventListener("click", (e) => {
+  const link = e.target.closest?.('a[href^="https://wa.me/"]');
+  if (!link) return;
+  const url = new URL(link.href);
+  const texto = (url.searchParams.get("text") || "").replace(/^Olá, Voxel!( Sou [^.]*\.)?/, "Olá, Voxel!" + (window.voxelNome ? ` Sou ${window.voxelNome}.` : ""));
+  link.href = zap(texto);
+}, true);

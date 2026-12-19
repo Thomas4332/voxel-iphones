@@ -112,9 +112,67 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:#fff}
 .creditos li{padding-block:10px;border-top:1px solid var(--linha);overflow-wrap:anywhere}
 .creditos ul{margin-top:28px}
 
+[hidden]{display:none!important}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.topo nav{margin-left:auto}
+.topo-acoes{display:flex;align-items:center;gap:6px}
+.topo-acoes .btn{margin-left:10px}
+.icone{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 10px;border:0;border-radius:10px;background:none;color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+.icone svg{flex:none}
+.btn{border:0;font-family:inherit;font-size:inherit;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:default}
+.ig-cor{display:inline-flex;color:#d62976}
+.ig-rodape{gap:10px;text-decoration:none}
+
+.bot-abrir{position:fixed;z-index:16;right:24px;bottom:24px;width:80px;height:80px;padding:0;border:3px solid #fff;border-radius:50%;background:var(--ciano);cursor:pointer;box-shadow:0 6px 24px #041a4159;transition:transform .18s}
+.bot-abrir img{width:100%;height:100%;border-radius:50%}
+.bot-abrir:active{transform:scale(.95)}
+.bot{position:fixed;z-index:25;right:24px;bottom:120px;width:384px;height:min(600px,calc(100dvh - 216px));min-height:340px;padding:0;display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 18px 60px #041a4152}
+.bot header{display:flex;align-items:center;gap:12px;padding:12px 10px 12px 16px;background:var(--marinho);color:#fff}
+.bot header img{width:56px;height:56px;border-radius:50%}
+.bot header div{flex:1}
+.bot h2{font-size:1.12rem;font-stretch:100%;letter-spacing:0;line-height:1.25}
+.bot header p{font-size:.94rem;color:#b9c9de;line-height:1.35}
+.bot header :focus-visible{outline-color:#fff}
+.bot-conversa{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:18px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.bot-conversa>*{flex:none}
+.balao{max-width:88%;padding:11px 15px;border-radius:16px;font-size:1rem;line-height:1.45;overflow-wrap:anywhere}
+.balao.loja{background:var(--gelo);border-bottom-left-radius:4px}
+.balao.cliente{align-self:flex-end;background:var(--marinho);color:#fff;border-bottom-right-radius:4px}
+.bot-opcoes,.bot-acoes{display:flex;flex-wrap:wrap;gap:8px}
+.bot-opcoes button{min-height:44px;padding:8px 16px;border:1.5px solid #8ba3c0;border-radius:22px;background:#fff;color:var(--marinho);font:600 1rem/1.2 Archivo,system-ui,sans-serif;cursor:pointer}
+.bot-acoes .btn{min-height:46px;padding:8px 18px}
+.bot form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--linha)}
+.bot form input{flex:1;min-width:0}
+.bot form .btn{min-height:48px;padding-inline:18px}
+.bot form input,.conta input{min-height:48px;padding:8px 14px;border:1.5px solid #8393a8;border-radius:var(--raio);background:#fff;font:400 1.06rem Archivo,system-ui,sans-serif;color:var(--tinta)}
+::placeholder{color:#5b6a7e;opacity:1}
+
+.conta{width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:32px;border:0;border-radius:20px;color:var(--tinta);overflow-y:auto}
+.conta::backdrop{background:#041a41b3}
+.conta>img{width:76px;height:76px;border-radius:50%;margin-bottom:16px}
+.conta h2{font-size:1.75rem}
+.conta>p{margin-top:8px;color:var(--cinza);overflow-wrap:anywhere}
+.conta .conta-fechar{position:absolute;top:14px;right:14px}
+.conta form,#conta-acesso{display:grid;gap:16px;margin-top:22px}
+.conta small{color:var(--cinza);font-size:.95rem}
+.conta [aria-invalid]{border-color:#b3261e}
+.btn-google{background:#fff;color:var(--tinta);box-shadow:inset 0 0 0 1.5px #8393a8}
+.ou{display:flex;align-items:center;gap:14px;color:var(--cinza)}
+.ou::before,.ou::after{content:"";flex:1;height:1px;background:var(--linha)}
+#conta-acesso+form{margin-top:12px}
+.conta-aviso:empty{display:none}
+.conta-aviso.erro{color:#b3261e}
+.conta-trocas{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:10px}
+.conta-trocas button{min-height:44px;padding:0;border:0;background:none;color:var(--marinho);font:600 1rem Archivo,system-ui,sans-serif;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.conta #conta-sair{margin-top:20px}
+.conta-legal a{display:inline-flex;align-items:center;min-height:44px;font-size:1rem}
+.creditos h2{font-size:1.25rem;margin:28px 0 6px}
+
 @media (hover:hover){
  .btn-ciano:hover{background:#7be7f0}.btn-marinho:hover{background:#0b3776}.btn-linha:hover{background:var(--gelo)}
- .topo nav a:hover{background:#ffffff1a}
+ .topo nav a:hover,.topo .icone:hover,.bot header .icone:hover{background:#ffffff1a}
+ .bot-abrir:hover{transform:scale(1.06)}.bot-opcoes button:hover,.btn-google:hover{background:var(--gelo)}
  .card a:hover .foto img{transform:scale(1.03)}.card a:hover .acao{text-decoration-color:currentColor}
  .modelos input:not(:checked)+span:hover,.opcoes input:not(:checked)+span:hover{background:var(--gelo)}
  .tons input:not(:checked)+span:hover{box-shadow:0 0 0 3px #fff,0 0 0 5px #8393a8}
@@ -148,12 +206,15 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:#fff}
  .nome{padding:14px 14px 0;font-size:1.04rem}.acao{padding:4px 14px 16px;font-size:1rem;line-height:1.35}
  .previa p{margin-bottom:8px}
  footer .wrap{grid-template-columns:1fr}
- .barra{display:flex;position:fixed;z-index:15;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));box-shadow:0 6px 24px #041a4159;transition:transform .25s,visibility .25s}
+ .barra{display:flex;position:fixed;z-index:15;left:12px;right:92px;bottom:calc(12px + env(safe-area-inset-bottom));box-shadow:0 6px 24px #041a4159;transition:transform .25s,visibility .25s}
+ .bot-abrir{right:12px;bottom:calc(6px + env(safe-area-inset-bottom));width:68px;height:68px}
+ .bot{right:12px;left:12px;width:auto;max-width:440px;margin-left:auto;bottom:calc(86px + env(safe-area-inset-bottom));height:min(600px,calc(100dvh - 166px))}
  .barra.some{transform:translateY(160%);visibility:hidden}
 }
 @media (max-width:640px){
  .cores-grade,.garantia .wrap{grid-template-columns:minmax(0,1fr)}
- .extra{display:none}
+ .extra,.topo-acoes .btn{display:none}
+ .conta{padding:26px 20px}
  .hero .btn,.cores-painel>.btn,.previa .btn,.loja-links .btn{width:100%}
  .loja-info{grid-template-columns:1fr}
  .garantia dl div{grid-template-columns:1fr;gap:2px}
